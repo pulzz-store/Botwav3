@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Asisten JP</string>
+    <string name="app_subtitle">Otomatisasi Forward WhatsApp Lokal</string>
+    <string name="accessibility_service_label">Asisten JP (WhatsApp Forward)</string>
+    <string name="accessibility_service_description">Membaca daftar chat dan meneruskan pesan JP yang cocok memakai fitur Teruskan bawaan WhatsApp secara lokal di perangkat ini tanpa server atau internet.</string>
+</resources>
