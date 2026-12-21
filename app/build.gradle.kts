@@ -11,8 +11,8 @@ android {
         applicationId = "id.pulzzstore.asistenjp"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
     }
 
     buildTypes {
@@ -24,7 +24,7 @@ android {
             )
         }
         debug {
-            isMinifyEnabled = false
+            isDebuggable = true
         }
     }
 
@@ -37,13 +37,12 @@ android {
         jvmTarget = "17"
     }
 
-    buildFeatures {
-        viewBinding = false
-    }
-
     packaging {
         resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += setOf(
+                "/META-INF/{AL2.0,LGPL2.1}",
+                "/META-INF/DEPENDENCIES"
+            )
         }
     }
 }

@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_canvas">#F4F4F2</color>
+    <color name="bg_canvas">#F4F5F7</color>
     <color name="bg_card">#FFFFFF</color>
-    <color name="bg_subtle">#ECECE8</color>
-    <color name="border_hairline">#DCDCD6</color>
-    <color name="text_primary">#18181B</color>
-    <color name="text_secondary">#52525B</color>
-    <color name="text_muted">#71717A</color>
-    <color name="accent_green">#1F6E4A</color>
-    <color name="accent_green_dark">#165136</color>
-    <color name="accent_green_soft">#E7F3EC</color>
+    <color name="border_subtle">#E2E5EA</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#4B5563</color>
+    <color name="text_muted">#6B7280</color>
+    <color name="accent_emerald">#047857</color>
+    <color name="accent_emerald_soft">#ECFDF5</color>
     <color name="accent_amber">#B45309</color>
-    <color name="accent_amber_soft">#FEF3C7</color>
-    <color name="accent_danger">#B42318</color>
-    <color name="accent_danger_soft">#FEE4E2</color>
+    <color name="accent_amber_soft">#FFFBEB</color>
+    <color name="accent_red">#B91C1C</color>
+    <color name="accent_red_soft">#FEF2F2</color>
+    <color name="accent_slate">#374151</color>
+    <color name="accent_slate_soft">#F3F4F6</color>
     <color name="white">#FFFFFF</color>
+    <color name="overlay_bg">#E6111827</color>
 </resources>

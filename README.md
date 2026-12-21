@@ -1,26 +1,25 @@
-# Asisten JP (Android AccessibilityService)
+# Asisten JP v3.0 (id.pulzzstore.asistenjp)
 
-APK otomatisasi **Teruskan (Forward) WhatsApp** 100% lokal di HP Android (tanpa server, tanpa internet, tanpa WA Mod, tanpa PC).
+Aplikasi Android native (Kotlin, offline tanpa izin internet) untuk membantu membaca format pesan jasa post (fokus layanan suntik sosmed / jasun & katalog Pulzz Store), mencocokkan kunci produk secara lokal, dan mengatur jeda aman sebelum meneruskan ke kontak admin.
 
-## Fitur Utama
-- **Sapubersih Semua Chat Utama:** Tidak dibatasi 100 orang — otomatis *scroll* terus sampai mentok chat paling bawah, lalu kembali ke atas dan mengulangi putaran otomatis.
-- **Pencocokan Cerdas (`ProductMatcher.kt`):** Cocokkan banyak aturan sekaligus berbasis kata kunci konten, mendukung kata kunci pengecualian (awalan `-` atau `!`, misal `-sold`, `-tutup`).
-- **Teruskan (Forward) Resmi WhatsApp:** Tekan tahan pesan → klik ikon *Teruskan* → klik *Cari* → ketik nama tujuan → centang → klik *Kirim* (otomatis dibagi per batch 5 jika tujuan lebih dari 5).
-- **Blacklist Aman:** Lewati chat keluarga, pribadi, *buyer*, atau label sistem (`Diarsipkan`, `Meta AI`, `Saluran`).
-- **Jeda Acak & Istirahat Rutin:** Default jeda acak `8–13 detik` antar chat, istirahat `3 menit` setiap `10 menit` jalan, dan jeda antar putaran penuh `60 detik`.
-- **Mode Simulasi (Dry Run):** Cek kecocokan pesan & lihat log tanpa benar-benar meneruskan pesan.
-- **Tombol Mengambang (Overlay):** Tombol `MULAI` / `STOP` kecil yang bisa digeser di atas WhatsApp.
+## Perubahan & Perbaikan Utama di v3.0
+- **`ProductMatcher.kt` diperbaiki**: seluruh pola regex memakai Kotlin raw string (`"""..."""`) agar tidak ada lagi error *illegal escape sequence* (`\s`, `\d`, `\b`) saat kompilasi Kotlin.
+- **Kompatibel Android 14 (`targetSdk = 34`)**: `FloatingOverlayService` memakai `foregroundServiceType="specialUse"` beserta properti manifest yang wajib di Android 14.
+- **GitHub Actions `.github/workflows/build-apk.yml` bersih**:
+  - Tidak bergantung pada file biner `gradle-wrapper.jar` (mengunduh Gradle 8.7 langsung di runner).
+  - JDK 17 (`actions/setup-java@v4`), AGP 8.5.2, Kotlin 1.9.24, Android SDK 34.
+  - Menyertakan `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true`.
+  - Artefak hasil build otomatis diberi nama `AsistenJP-v3-debug-apk`.
+- **Ikon Adaptive pure XML (`mipmap-anydpi-v26`)**: aman diunggah lewat GitPush ZIP tanpa file biner gambar yang rawan rusak.
+- **Kontrol timing anti-spam**: siklus cek 10 detik, jeda acak 8–15 detik, istirahat otomatis 3 menit setiap 10 menit aktif, batas harian 60 aksi, serta **Mode Simulasi** aktif secara bawaan.
 
-## Cara Build APK via GitHub Actions (Dari HP)
-1. Upload isi ZIP ini ke repository GitHub kamu (bisa pakai GitPush ZIP atau unggah langsung). Pastikan folder `.github/workflows/build-apk.yml` ikut terunggah.
-2. Buka tab **Actions** di repository GitHub.
-3. Workflow **Build Asisten JP APK** akan berjalan otomatis (atau klik **Run workflow** manual).
-4. Setelah centang hijau, buka hasil build → bagian **Artifacts** → unduh **`AsistenJP-debug-apk`**.
-5. Ekstrak file ZIP hasil download, lalu install **`AsistenJP-v1.0.0-debug.apk`**.
+## Cara Build APK dari HP (tanpa PC)
+1. Unggah isi ZIP ini ke repositori GitHub (`pulzz-store/Botwav2` atau `pulzz-store/botwa`) menggunakan **GitPush ZIP v2** atau unggah langsung di GitHub (pastikan folder `.github/workflows/build-apk.yml` ikut masuk).
+2. Buka repositori di browser → tab **Actions** → pilih workflow **Build Asisten JP APK**.
+3. Klik **Run workflow** (atau otomatis jalan saat push ke `main`/`master`).
+4. Tunggu hingga centang hijau, lalu unduh artefak **AsistenJP-v3-debug-apk** dan ekstrak `AsistenJP-v3-debug.apk`.
 
-## Catatan Pengaturan di HP (Android 13/14 / Oppo A18)
-1. Saat mengaktifkan **Aksesibilitas > Asisten JP**, jika tombol abu-abu / diblokir *"Setelan terbatas"*:
-   Buka **Pengaturan > Aplikasi > Asisten JP > titik tiga pojok kanan atas > Izinkan setelan terbatas**, lalu kembali ke menu Aksesibilitas untuk mengaktifkan **Asisten JP**.
-2. Aktifkan **Izin Overlay** agar tombol mengambang `MULAI/STOP` muncul di atas WhatsApp.
-3. Matikan pembatasan baterai (*Battery Optimization*) untuk Asisten JP agar tidak dihentikan ColorOS saat jalan lama.
-4. Uji dulu memakai **Mode Simulasi** sebelum dijalankan LIVE.
+## Catatan Pemasangan di Oppo A18 (Android 13/14)
+- Jika **Play Protect** memberi peringatan "aplikasi tidak dikenal", pilih **Tetap instal**.
+- Jika tombol **Aksesibilitas** terkunci (tulisan *Setelan dibatasi*), buka **Pengaturan → Aplikasi → Asisten JP → ikon titik tiga (kanan atas) → Izinkan setelan terbatas**.
+- Jalankan **Mode Simulasi** terlebih dahulu bersama fitur **Uji Kunci Produk** di dalam aplikasi untuk memverifikasi pola pesan admin sebelum mengaktifkan mode forward penuh.

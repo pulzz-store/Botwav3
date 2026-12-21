@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Asisten JP</string>
-    <string name="app_subtitle">Otomatisasi Forward WhatsApp Lokal</string>
-    <string name="accessibility_service_label">Asisten JP (WhatsApp Forward)</string>
-    <string name="accessibility_service_description">Membaca daftar chat dan meneruskan pesan JP yang cocok memakai fitur Teruskan bawaan WhatsApp secara lokal di perangkat ini tanpa server atau internet.</string>
+    <string name="app_subtitle">PULZZ STORE · Otomasi Jaspost Lokal v3.0</string>
+    <string name="accessibility_service_description">Membantu membaca format pesan jasa post (jasun/katalog) di WhatsApp secara lokal tanpa internet, mencocokkan kunci produk, dan mengatur jeda aman sebelum meneruskan ke kontak admin yang ditentukan.</string>
+    <string name="notif_channel_name">Kontrol Asisten JP</string>
+    <string name="notif_channel_desc">Menampilkan status overlay melayang Asisten JP yang aktif di latar belakang.</string>
+    <string name="notif_title">Asisten JP aktif</string>
+    <string name="notif_text_ready">Overlay kontrol siap digunakan.</string>
+    <string name="notif_action_stop">Tutup Overlay</string>
 </resources>
